@@ -4,18 +4,14 @@ services:
     runtime: node
     rootDir: backend
     plan: free
-    buildCommand: npm install && npx prisma db push --accept-data-loss
+    buildCommand: npm install && npx prisma db push
     startCommand: npm start
     envVars:
+      # Neon Postgres connection string (free, no expiry): https://neon.tech
+      # Render's free Postgres is deleted 30 days after creation, so we don't use it.
       - key: DATABASE_URL
-        fromDatabase:
-          name: mereitoi-db
-          property: connectionString
+        sync: false
       - key: CORS_ORIGIN
         sync: false
       - key: ADMIN_KEY
         sync: false
-
-databases:
-  - name: mereitoi-db
-    plan: free

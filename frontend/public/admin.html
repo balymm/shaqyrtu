@@ -50,7 +50,7 @@
     const table = document.getElementById("table");
     const rows = document.getElementById("rows");
     errorEl.textContent = "";
-    summaryEl.textContent = "Загрузка…";
+    summaryEl.textContent = "Загрузка… (первый запрос после простоя может занять до минуты)";
     table.style.display = "none";
 
     if (!key) {
@@ -70,7 +70,10 @@
         return;
       }
       if (!res.ok) {
-        throw new Error("Ошибка сервера: " + res.status);
+        throw new Error(
+          "Ошибка сервера " + res.status +
+          " — скорее всего, недоступна база данных (проверьте DATABASE_URL на Render и логи сервиса)"
+        );
       }
 
       const data = await res.json();
@@ -82,11 +85,14 @@
       data.guests.forEach((g) => {
         const tr = document.createElement("tr");
         const date = new Date(g.createdAt).toLocaleString("ru-RU");
-        tr.innerHTML = `
-          <td>${g.fullName}</td>
-          <td class="status-${g.status}">${STATUS_LABELS[g.status] || g.status}</td>
-          <td>${date}</td>
-        `;
+        const name = document.createElement("td");
+        name.textContent = g.fullName;
+        const status = document.createElement("td");
+        status.className = "status-" + g.status;
+        status.textContent = STATUS_LABELS[g.status] || g.status;
+        const when = document.createElement("td");
+        when.textContent = date;
+        tr.append(name, status, when);
         rows.appendChild(tr);
       });
       table.style.display = "table";

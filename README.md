@@ -40,16 +40,27 @@ npm install
 npm run dev                # http://localhost:5173
 ```
 
-## 4. Деплой backend на Render
+## 4. База данных — Neon (бесплатно, без срока)
+
+> ⚠️ Render free Postgres удаляется через 30 дней после создания — из-за этого пропадает
+> список гостей. Поэтому используем Neon.
+
+1. Зарегистрируйтесь на https://neon.tech → Create project (регион ближе к Render, напр. Frankfurt).
+2. Dashboard → Connect → снимите галочку **Connection pooling** → скопируйте строку
+   `postgresql://...neon.tech/neondb?sslmode=require`.
+3. Вставьте её в Render → ваш сервис → Environment → `DATABASE_URL` → Save, rebuild and deploy.
+   Таблица создастся автоматически при сборке (`prisma db push`).
+
+## 5. Деплой backend на Render
 
 1. Залейте `backend/` в GitHub-репозиторий.
 2. В Render: New → Blueprint → укажите репозиторий, Render подхватит `render.yaml`
-   (создаст Web Service + free Postgres автоматически).
-3. Либо вручную: New → Web Service → Build command `npm install && npx prisma migrate deploy`,
+   (создаст Web Service; `DATABASE_URL` из Neon впишите вручную).
+3. Либо вручную: New → Web Service → Build command `npm install && npx prisma db push`,
    Start command `npm start`. Добавьте env vars: `DATABASE_URL` (из вашей Postgres), `CORS_ORIGIN`
    (домен фронтенда после деплоя на Vercel), `ADMIN_KEY` (любая секретная строка).
 
-## 5. Деплой frontend на Vercel
+## 6. Деплой frontend на Vercel
 
 1. Залейте `frontend/` в GitHub-репозиторий (или тот же репо, укажите Root Directory `frontend`).
 2. Vercel → New Project → выберите репозиторий → Framework Preset: Vite.
@@ -58,7 +69,7 @@ npm run dev                # http://localhost:5173
 
 После этого вернитесь в Render и обновите `CORS_ORIGIN` на реальный домен Vercel.
 
-## 6. Просмотр списка гостей
+## 7. Просмотр списка гостей
 
 ```
 GET https://<backend-url>/api/rsvp
