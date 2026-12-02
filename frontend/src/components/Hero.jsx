@@ -74,7 +74,10 @@ export default function Hero() {
           {t.topLabel}
         </span>
 
-        <h1 className="font-display text-7xl text-gold-dark mt-3">{EVENT.age}</h1>
+        <h1 className="font-display text-7xl text-gold-dark mt-3 flex items-baseline justify-center gap-3">
+          <span>{EVENT.age}</span>
+          <span className="font-script italic text-3xl text-gold-dark/90">{t.ageUnit}</span>
+        </h1>
 
         <p className="font-script italic text-5xl text-ink mt-2">{EVENT.personName[language]}</p>
 

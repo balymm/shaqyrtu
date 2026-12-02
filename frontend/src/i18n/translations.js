@@ -8,6 +8,8 @@
 export const translations = {
   kk: {
     topLabel: "Мерейтой",
+    // Подпись рядом с большой цифрой возраста (70 жыл / 70 лет / 70 yaşında)
+    ageUnit: "жыл",
     welcomeLabel: "Мерейтойға шақыру",
     openInvitation: "Шақыруды ашу",
 
@@ -44,6 +46,7 @@ export const translations = {
 
   ru: {
     topLabel: "Юбилей",
+    ageUnit: "лет",
     welcomeLabel: "Приглашение на юбилей",
     openInvitation: "Открыть приглашение",
 
@@ -79,8 +82,9 @@ export const translations = {
   },
 
   tr: {
-    topLabel: "Yıl Dönümü",
-    welcomeLabel: "Yıl Dönümü Davetiyesi",
+    topLabel: "Doğum Günü",
+    ageUnit: "yaşında",
+    welcomeLabel: "Doğum Günü Davetiyesi",
     openInvitation: "Davetiyeyi Aç",
 
     invitationHeading: "Değerli Misafirler!",

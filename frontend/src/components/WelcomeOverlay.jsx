@@ -29,9 +29,11 @@ export default function WelcomeOverlay({ visible, onOpen }) {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.35, duration: 0.6 }}
-            className="font-display text-[5.5rem] leading-none text-gold-dark mt-4"
+            className="font-display text-[5.5rem] leading-none text-gold-dark mt-4
+                       flex items-baseline justify-center gap-3"
           >
-            {EVENT.age}
+            <span>{EVENT.age}</span>
+            <span className="font-script italic text-3xl text-gold-dark/90">{t.ageUnit}</span>
           </motion.h1>
 
           <motion.p
